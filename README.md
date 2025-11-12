@@ -299,29 +299,7 @@ report_timestamp,product_uuid,items_produced,avg_time_seconds,min_time_seconds,m
 - 4+ CPUs, 8GB RAM available
 
 ### Setup & Deploy (5 minutes)
-
-```bash
-# 1. Clone and enter directory
-cd manufacturing-system
-
-# 2. Setup minikube (safe - creates new context)
-./setup-minikube.sh
-
-# 3. Build Docker images and deploy everything
-make start
-
-# Wait ~3 minutes for all pods to start
-```
-
-### Verify Deployment
-
-```bash
-# Check all pods are running
-make status
-
-# Expected: 9 pods (http-server, order-generator, 2×dept-worker, 
-#           csv-writer, analytics-reporter, kafka, zookeeper, etc.)
-```
+- Follow QUICKSTART.md file
 
 ---
 
@@ -551,5 +529,3 @@ kubectl exec -n manufacturing deployment/csv-writer -- ls -la /data/
 ✅ **Batch reporting** - Periodic analysis, not streaming  
 ✅ **Kubernetes native** - Scalable and portable  
 ✅ **Production patterns** - Industry-standard design  
-
-This demonstrates senior-level data engineering practices for a take-home assignment!
