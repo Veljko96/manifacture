@@ -1,0 +1,97 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: analytics-config
+  namespace: manufacturing
+data:
+  LOGS_PATH: "/data/logs.csv"
+  REPORTS_PATH: "/data/reports"
+  REPORTING_INTERVAL_MINUTES: "5"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-reporter
+  namespace: manufacturing
+  labels:
+    app: analytics-reporter
+    tier: analytics
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: analytics-reporter
+  template:
+    metadata:
+      labels:
+        app: analytics-reporter
+        tier: analytics
+    spec:
+      containers:
+      - name: analytics-reporter
+        image: manufacturing/analytics-reporter:latest
+        imagePullPolicy: Never
+        
+        env:
+        - name: LOGS_PATH
+          valueFrom:
+            configMapKeyRef:
+              name: analytics-config
+              key: LOGS_PATH
+        - name: REPORTS_PATH
+          valueFrom:
+            configMapKeyRef:
+              name: analytics-config
+              key: REPORTS_PATH
+        - name: REPORTING_INTERVAL_MINUTES
+          valueFrom:
+            configMapKeyRef:
+              name: analytics-config
+              key: REPORTING_INTERVAL_MINUTES
+        
+        volumeMounts:
+        - name: logs-volume
+          mountPath: /data
+        
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - "test -f /data/logs.csv && ls -la /data/reports/ > /dev/null 2>&1"
+          initialDelaySeconds: 30
+          periodSeconds: 60
+      
+      volumes:
+      - name: logs-volume
+        persistentVolumeClaim:
+          claimName: logs-storage
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics-reporter
+  namespace: manufacturing
+  labels:
+    app: analytics-reporter
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+  selector:
+    app: analytics-reporter

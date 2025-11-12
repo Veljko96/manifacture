@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csv-writer
+  namespace: manufacturing
+  labels:
+    app: csv-writer
+spec:
+  replicas: 1  # MUST be 1 - only one writer for atomic CSV writes
+  selector:
+    matchLabels:
+      app: csv-writer
+  template:
+    metadata:
+      labels:
+        app: csv-writer
+    spec:
+      containers:
+      - name: csv-writer
+        image: manufacturing/csv-writer:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka:9092"
+        - name: CSV_PATH
+          value: "/data/logs.csv"
+        volumeMounts:
+        - name: logs-storage
+          mountPath: /data
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+      volumes:
+      - name: logs-storage
+        persistentVolumeClaim:
+          claimName: logs-storage

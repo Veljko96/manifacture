@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-spec
+  namespace: manufacturing
+data:
+  product_spec.json: |
+    {
+      "products": [
+        {
+          "product_uuid": "320ac39a-8c98-4db1-a30d-53186792757e",
+          "parts": [
+            {
+              "part_uuid": "e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83",
+              "quantity": 2
+            },
+            {
+              "part_uuid": "0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e",
+              "quantity": 7
+            }
+          ]
+        },
+        {
+          "product_uuid": "550bc49b-7d09-5ec2-b41e-64297803868f",
+          "parts": [
+            {
+              "part_uuid": "e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83",
+              "quantity": 5
+            },
+            {
+              "part_uuid": "0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e",
+              "quantity": 3
+            }
+          ]
+        }
+      ]
+    }

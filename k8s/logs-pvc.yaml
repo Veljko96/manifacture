@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: logs-storage
+  namespace: manufacturing
+spec:
+  accessModes:
+    - ReadWriteMany  # Multiple pods can mount (though only CSV writer writes)
+  resources:
+    requests:
+      storage: 1Gi

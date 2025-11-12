@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dept-worker-part-e6fe3bb4
+  namespace: manufacturing
+  labels:
+    app: dept-worker
+    part: e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dept-worker
+      part: e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83
+  template:
+    metadata:
+      labels:
+        app: dept-worker
+        part: e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83
+    spec:
+      containers:
+      - name: worker
+        image: manufacturing/department-worker:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PART_UUID
+          value: "e6fe3bb4-9e9f-488d-9faa-1ff53b9b1d83"
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka:9092"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dept-worker-part-0a8f9f73
+  namespace: manufacturing
+  labels:
+    app: dept-worker
+    part: 0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dept-worker
+      part: 0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e
+  template:
+    metadata:
+      labels:
+        app: dept-worker
+        part: 0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e
+    spec:
+      containers:
+      - name: worker
+        image: manufacturing/department-worker:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PART_UUID
+          value: "0a8f9f73-aa12-49c6-bd3d-dc8dce445f1e"
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka:9092"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
